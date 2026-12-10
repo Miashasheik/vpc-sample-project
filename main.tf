@@ -83,6 +83,7 @@ resource "aws_instance" "web" {
   subnet_id                   = aws_subnet.public.id
   vpc_security_group_ids      = [aws_security_group.web.id]
   associate_public_ip_address = true
+  key_name = "key-07f1a319d114531cb"
 
   user_data = <<-EOF
     #!/bin/bash
