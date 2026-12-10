@@ -18,23 +18,23 @@ resource "aws_subnet" "public" {
   }
 }
 
-# 3. Create Internet Gateway
-# resource "aws_internet_gateway" "igw" {
-#   vpc_id = aws_vpc.main.id
+#3. Create Internet Gateway
+resource "aws_internet_gateway" "igw" {
+  vpc_id = aws_vpc.main.id
 
-#   tags = {
-#     Name = "sample-igw"
-#   }
-# }
+  tags = {
+    Name = "sample-igw"
+  }
+}
 
 # 4. Create Route Table
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id
 
-#   route {
-#     cidr_block = "0.0.0.0/0"
-#     #gateway_id = aws_internet_gateway.igw.id
-#   }
+  route {
+    cidr_block = "0.0.0.0/0"
+    #gateway_id = aws_internet_gateway.igw.id
+  }
 
   tags = {
     Name = "public-route-table"
@@ -60,7 +60,7 @@ resource "aws_security_group" "web" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-    ingress {
+  ingress {
     description = "ssh"
     from_port   = 22
     to_port     = 22
@@ -83,7 +83,7 @@ resource "aws_instance" "web" {
   subnet_id                   = aws_subnet.public.id
   vpc_security_group_ids      = [aws_security_group.web.id]
   associate_public_ip_address = true
-  key_name = "sample"
+  key_name                    = "sample"
 
   user_data = <<-EOF
     #!/bin/bash
